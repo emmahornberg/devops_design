@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmBot Insights - Nyhetsbrev</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-green: #4CAF50;     /* FarmBot grön */
+            --dark-green: #2E7D32;        /* Mörkare grön för hover */
+            --tech-dark: #1a1d21;         /* Mörk bakgrund */
+            --tech-grey: #2c3e50;         /* Footer/Nav bakgrund */
+            --text-white: #ffffff;
+            --text-light-grey: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--tech-dark);
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--tech-grey); /* Matchar din bilds mörka header */
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary-green);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-white);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Hero Section (Huvuddelen) */
+        .hero {
+            flex: 1; /* Tar upp resterande plats */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            
+            /* Bakgrund som efterliknar bilden men med FarmBot-tema */
+            background: linear-gradient(135deg, rgba(26,29,33,0.9), rgba(46,125,50,0.8)), 
+                        url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            color: var(--text-light-grey);
+            line-height: 1.6;
+        }
+
+        /* Prenumerations-box */
+        .subscribe-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .input-group {
+            display: flex;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 5px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        input[type="email"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .cta-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f5f5f5; /* Ljus footer som i originalbilden */
+            color: #333;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Feedback meddelande (dolt från början) */
+        #message {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            height: 20px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🌱 Farm<span>Bot</span> Insights</div>
+        <ul class="nav-links">
+            <li><a href="#">Hem</a></li>
+            <li><a href="#">Dokumentation</a></li>
+            <li><a href="#">Community</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Framtidens Odling är Här</h1>
+        <p>
+            Få de senaste nyheterna om CNC-odling, öppen källkod och robotik direkt i din inkorg. 
+            Automatisera din trädgård och odla mat smartare.
+        </p>
+        
+        <div class="subscribe-container">
+            <div class="input-group">
+                <input type="email" id="emailInput" placeholder="Din e-postadress...">
+                <button class="cta-btn" onclick="subscribeUser()">Prenumerera Nu</button>
+            </div>
+            <div id="message"></div>
+        </div>
+    </header>
+
+    <footer>
+        <p>&copy; 2026 FarmBot Insights. Byggd för CNC-entusiaster.</p>
+    </footer>
+
+    <script>
+        function subscribeUser() {
+            const emailInput = document.getElementById('emailInput');
+            const messageDiv = document.getElementById('message');
+            const email = emailInput.value;
+
+            // Enkel validering
+            if (email.includes('@') && email.includes('.')) {
+                // Simulera framgång
+                messageDiv.style.color = '#4CAF50';
+                messageDiv.textContent = `Tack! Du är nu anmäld med ${email}.`;
+                messageDiv.style.opacity = '1';
+                
+                // Rensa input
+                emailInput.value = '';
+                
+                // Dölj meddelandet efter 3 sekunder
+                setTimeout(() => {
+                    messageDiv.style.opacity = '0';
+                }, 4000);
+            } else {
+                // Simulera fel
+                messageDiv.style.color = '#ff6b6b';
+                messageDiv.textContent = 'Vänligen ange en giltig e-postadress.';
+                messageDiv.style.opacity = '1';
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humle & Malt - Ölnyhetsbrevet</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --beer-amber: #e67e22;        /* Mustig orange/bärnsten */
+            --beer-gold: #f1c40f;         /* Ljusare guld för detaljer */
+            --stout-dark: #1e1611;        /* Mycket mörk brun/svart bakgrund */
+            --barrel-brown: #3e2723;      /* Trä/Fat-färg för footer/nav */
+            --foam-white: #fdfbf7;        /* Gräddvit text */
+            --text-grey: #d7ccc8;         /* Ljusgrå/beige text */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--stout-dark);
+            color: var(--foam-white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Rubriker får ett mer klassiskt typsnitt (Serif) */
+        h1, h2, .logo {
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(30, 22, 17, 0.95); /* Genomskinlig mörk */
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #3e2723;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            color: var(--foam-white);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--beer-amber);
+            margin-right: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-grey);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--beer-amber);
+        }
+
+        /* Hero Section */
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            
+            /* Bakgrundsbild: Pub/Ölkranar */
+            background: linear-gradient(to bottom, rgba(30,22,17,0.7), rgba(30,22,17,0.9)), 
+                        url('https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+            color: var(--beer-amber);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 650px;
+            margin-bottom: 3rem;
+            color: var(--text-grey);
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* Prenumerations-box */
+        .subscribe-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .input-group {
+            display: flex;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px; /* Lite kantigare för klassisk look */
+            padding: 5px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(230, 126, 34, 0.3); /* Amber kant */
+        }
+
+        input[type="email"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            background: transparent;
+            color: var(--foam-white);
+            font-size: 1rem;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.5);
+            font-style: italic;
+        }
+
+        .cta-btn {
+            background-color: var(--beer-amber);
+            color: var(--stout-dark);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn:hover {
+            background-color: #d35400; /* Mörkare orange vid hover */
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--barrel-brown);
+            color: var(--text-grey);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--beer-amber);
+        }
+        
+        /* Feedback meddelande */
+        #message {
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            height: 20px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            text-shadow: 1px 1px 2px black;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🍺 Humle<span>&</span>Malt</div>
+        <ul class="nav-links">
+            <li><a href="#">Topplistan</a></li>
+            <li><a href="#">Bryggerier</a></li>
+            <li><a href="#">Guider</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Upptäck Världens Brygder</h1>
+        <p>
+            Från krispig Lager till mustig Stout. Få veckans bästa öltips, 
+            recensioner av lokala mikrobryggerier och guider till hembryggning direkt i inkorgen.
+        </p>
+        
+        <div class="subscribe-container">
+            <div class="input-group">
+                <input type="email" id="emailInput" placeholder="din@skål.se">
+                <button class="cta-btn" onclick="subscribeUser()">Prenumerera</button>
+            </div>
+            <div id="message"></div>
+        </div>
+    </header>
+
+    <footer>
+        <p>&copy; 2026 Humle & Malt. Drick ansvarsfullt.</p>
+    </footer>
+
+    <script>
+        function subscribeUser() {
+            const emailInput = document.getElementById('emailInput');
+            const messageDiv = document.getElementById('message');
+            const email = emailInput.value;
+
+            // Enkel validering
+            if (email.includes('@') && email.includes('.')) {
+                // Simulera framgång
+                messageDiv.style.color = '#e67e22'; // Amber färg
+                messageDiv.textContent = `Skål! 🍻 Vi skickar första brevet till ${email} inom kort.`;
+                messageDiv.style.opacity = '1';
+                
+                // Rensa input
+                emailInput.value = '';
+                
+                // Dölj meddelandet efter 4 sekunder
+                setTimeout(() => {
+                    messageDiv.style.opacity = '0';
+                }, 5000);
+            } else {
+                // Simulera fel
+                messageDiv.style.color = '#ff6b6b';
+                messageDiv.textContent = 'Hoppsan, den e-postadressen ser lite tom ut.';
+                messageDiv.style.opacity = '1';
+            }
+        }
+    </script>
+
+</body>
+</html>
